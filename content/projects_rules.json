@@ -1,0 +1,362 @@
+[
+  {
+    "id": 4,
+    "title": "Самостоятелно интернет приложение",
+    "notes": "",
+    "maxPoints": 5,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 5,
+    "title": "Функционалност и логическа завършеност",
+    "notes": "",
+    "maxPoints": 5,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 6,
+    "title": "Удобен интерфейс",
+    "notes": "",
+    "maxPoints": 5,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 7,
+    "title": "Качество на технологичното решение",
+    "notes": "",
+    "maxPoints": 15,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 8,
+    "title": "Яснота при използване",
+    "notes": "",
+    "maxPoints": 5,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 9,
+    "title": "Цитирани източници",
+    "notes": "",
+    "maxPoints": 5,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 10,
+    "title": "Представяне и защита на проекта",
+    "notes": "",
+    "maxPoints": 20,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 11,
+    "title": "Управление на изключения и грешки",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 12,
+    "title": "Използване на клиентски скриптове",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 13,
+    "title": "Сигурност и защита",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 14,
+    "title": "Използване на стриктни стандарти за писане на код",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 1,
+    "isBonus": 0
+  },
+  {
+    "id": 15,
+    "title": "Използване на фреймуърк",
+    "notes": "",
+    "maxPoints": 12,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 16,
+    "title": "Design Patterns",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 17,
+    "title": "UML, DB Relationships диаграми",
+    "notes": "",
+    "maxPoints": 8,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 18,
+    "title": "Оптимизация чрез профилинг. Кеширане",
+    "notes": "",
+    "maxPoints": 4,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 19,
+    "title": "Мултиезичност",
+    "notes": "",
+    "maxPoints": 6,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 20,
+    "title": "Проектиране, API спецификация (phpDocumentor)",
+    "notes": "",
+    "maxPoints": 6,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 21,
+    "title": "Version Control System",
+    "notes": "",
+    "maxPoints": 4,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 45,
+    "title": "Responsive Design",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 46,
+    "title": "REST",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 47,
+    "title": "Използване на NoSQL",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 1,
+    "isBonus": 1
+  },
+  {
+    "id": 48,
+    "title": "Оригиналност на избраната тема",
+    "notes": "",
+    "maxPoints": 4,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 49,
+    "title": "Ясно поставени цели",
+    "notes": "",
+    "maxPoints": 4,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 50,
+    "title": "Подходяща функционалност",
+    "notes": "",
+    "maxPoints": 4,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 51,
+    "title": "Завършена структура",
+    "notes": "",
+    "maxPoints": 4,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 52,
+    "title": "Приложимост",
+    "notes": "",
+    "maxPoints": 4,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 53,
+    "title": "Използване ефективно и по предназначение на избраните технологии",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 54,
+    "title": "Подходящо избрана архитектура със структурирани програмни единици",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 55,
+    "title": "Използване на ясни и разбираеми правила за именуване в кода",
+    "notes": "",
+    "maxPoints": 7,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 56,
+    "title": "Подреденост и четливост на кода и наличие на коментари",
+    "notes": "",
+    "maxPoints": 8,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 57,
+    "title": "Бързо действие - оптимизация на кода на ниво изпълнение",
+    "notes": "",
+    "maxPoints": 3,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 58,
+    "title": "Лесна инсталация и експлоатация",
+    "notes": "",
+    "maxPoints": 2,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 59,
+    "title": "Адекватна обработка на грешки и непредвидени събития по време на изпълнение",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 60,
+    "title": "Графично оформление",
+    "notes": "",
+    "maxPoints": 5,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 61,
+    "title": "Представяне и защита на проекта",
+    "notes": "",
+    "maxPoints": 20,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 62,
+    "title": "Документация",
+    "notes": "",
+    "maxPoints": 5,
+    "categoryId": 2,
+    "isBonus": 0
+  },
+  {
+    "id": 63,
+    "title": "Използване на готови библиотеки/фреймуърк",
+    "notes": "",
+    "maxPoints": 12,
+    "categoryId": 2,
+    "isBonus": 1
+  },
+  {
+    "id": 64,
+    "title": "Използване на Design Patterns",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 2,
+    "isBonus": 1
+  },
+  {
+    "id": 65,
+    "title": "UML, DB Relationships диаграми",
+    "notes": "",
+    "maxPoints": 8,
+    "categoryId": 2,
+    "isBonus": 1
+  },
+  {
+    "id": 66,
+    "title": "Мултиезичност",
+    "notes": "",
+    "maxPoints": 6,
+    "categoryId": 2,
+    "isBonus": 1
+  },
+  {
+    "id": 67,
+    "title": "Персонализиране",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 2,
+    "isBonus": 1
+  },
+  {
+    "id": 68,
+    "title": "Обновяване",
+    "notes": "",
+    "maxPoints": 15,
+    "categoryId": 2,
+    "isBonus": 1
+  },
+  {
+    "id": 69,
+    "title": "Version Control System",
+    "notes": "",
+    "maxPoints": 4,
+    "categoryId": 2,
+    "isBonus": 1
+  },
+  {
+    "id": 70,
+    "title": "Използване на NoSQL",
+    "notes": "",
+    "maxPoints": 10,
+    "categoryId": 2,
+    "isBonus": 1
+  },
+  {
+    "id": 71,
+    "title": "Multi-platform",
+    "notes": "",
+    "maxPoints": 5,
+    "categoryId": 2,
+    "isBonus": 1
+  }
+]
