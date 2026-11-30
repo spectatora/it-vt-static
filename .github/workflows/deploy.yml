@@ -20,6 +20,8 @@ jobs:
           python-version: '3.12'
       - name: Build static pages
         run: python3 build.py
+      - name: Check links for root and project hosting
+        run: python3 -m unittest discover -s tests -v
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

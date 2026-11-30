@@ -4,7 +4,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote, quote_plus
-import json, math, re, shutil
+import json, math, posixpath, re, shutil
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / 'dist'
@@ -27,9 +27,32 @@ def article_path(a):
 def clean_content(value):
     value = value or ''
     value = re.sub(r'https?://r\.it-vt\.eu/', '/legacy-assets/', value, flags=re.I)
-    value = re.sub(r'http://(it-vt\.eu(?:/|["\']))', r'https://\1', value, flags=re.I)
+    # Same-site links should also work when the site is hosted in a subdirectory.
+    value = re.sub(r'''(?i)(href\s*=\s*["'])https?://(?:www\.)?it-vt\.eu(?=/)''', r'\1', value)
     value = value.replace('http://maps.google.com/', 'https://maps.google.com/')
     return value
+
+def relative_urls(content, directory):
+    """Resolve site-root URLs relative to each output page, preserving SEO URLs."""
+    def relative(url):
+        if not url.startswith('/') or url.startswith('//'):
+            return url
+        path, separator, suffix = url[1:].partition('?')
+        if not separator:
+            path, separator, suffix = path.partition('#')
+        result = posixpath.relpath(path or '.', directory or '.')
+        if not path or path.endswith('/'):
+            result = result.rstrip('/') + '/'
+        return result + separator + suffix
+
+    content = re.sub(
+        r'''(?i)(\b(?:href|src)\s*=\s*["'])([^"']+)''',
+        lambda match: match.group(1) + relative(match.group(2)), content,
+    )
+    return re.sub(
+        r'''(?i)(url\(\s*["']?)(/[^)"']+)''',
+        lambda match: match.group(1) + relative(match.group(2)), content,
+    )
 
 def layout(title, body, path='/', description='', active='', noindex=False):
     canon=DOMAIN+path
@@ -42,7 +65,8 @@ def layout(title, body, path='/', description='', active='', noindex=False):
 <main id="content">{body}</main><footer class="footer"><div class="wrap footer-top"><a class="brand brand-light" href="/"><span class="brand-icon">it<span>.</span></span><span class="brand-name">ВЕЛИКО<br>ТЪРНОВО</span></a><p>Място за идеи, технологии<br>и следващото поколение.</p><div class="footer-links"><a href="/page/23/">Турнир</a><a href="/page/24/">Програма</a><a href="/page/28/">Ред на представяне</a><a href="/scores/">Класация</a><a href="/page/26/">Критерии</a><a href="/projects/registered/">Регистрирани проекти</a><a href="/archive/">Архив</a><a href="/page/27/">Контакти</a></div></div><div class="wrap footer-bottom"><span>Национален пролетен турнир по информационни технологии</span><span>Велико Търново · от 2011 г.</span></div></footer><script src="/assets/site.js" defer></script></body></html>'''
 
 def save(path, content):
-    p=OUT/path; p.mkdir(parents=True,exist_ok=True); (p/'index.html').write_text(content,encoding='utf-8')
+    p=OUT/path; p.mkdir(parents=True,exist_ok=True)
+    (p/'index.html').write_text(relative_urls(content, path),encoding='utf-8')
 
 def header(label,title,summary=''):
     return f'<section class="inner-hero"><div class="wrap"><div class="eyebrow"><span class="dot"></span>{e(label)}</div><h1>{e(title)}</h1>{f"<p>{e(summary)}</p>" if summary else ""}</div></section>'
@@ -117,7 +141,7 @@ def build():
         body=header('ТУРНИР',title)+f'<section class="content-section"><div class="wrap"><p class="empty-state">{e(content)}</p><p><a class="text-link" href="/page/28/">Виж реда на представяне ↗</a> &nbsp; <a class="text-link" href="{article_path(next(a for a in ARTICLES if a["id"]==83))}">Класиране 2025 ↗</a></p></div></section>'
         put(path,layout(title,body,path))
     missing=header('ГРЕШКА 404','Страницата не е намерена','Потърсете съдържанието в архива или се върнете към началото.')+'<section class="content-section"><div class="wrap"><a class="button button-dark" href="/">Към началото ↗</a> <a class="text-link" href="/archive/">Архив ↗</a></div></section>'
-    (OUT/'404.html').write_text(layout('Страницата не е намерена',missing,'/',noindex=True),encoding='utf-8')
+    (OUT/'404.html').write_text(relative_urls(layout('Страницата не е намерена',missing,'/',noindex=True), ''),encoding='utf-8')
     (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join('  <url><loc>'+escape(u)+'</loc></url>\n' for u in sitemap)+'</urlset>\n',encoding='utf-8')
     print(f'Built {len(sitemap)} canonical pages and {len(ARTICLES)} ID aliases in {OUT}')
 if __name__=='__main__': build()
